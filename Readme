@@ -1,0 +1,42 @@
+# tạo một Yocto layer mới tên là meta-myapps
+# path: ./poky-rpi/build/meta-myapps
+bitbake-layers create-layer meta-myapps
+
+# thêm layer meta-myapps vào build
+# thêm đường dẫn ../meta-myapps vào file cấu hình bblayers.conf (trong build/conf/)
+bitbake-layers add-layer meta-myapps
+
+# Poky là reference distribution (bản phân phối mẫu) của Yocto Project.
+# Meta (layer) = tập hợp nhiều recipe và config liên quan.
+# Recipe (.bb) = công thức cụ thể để build một phần mềm hoặc image.
+    # Poky ~ cả cái nồi cơm điện (Yocto sample distro).
+    # Meta layer ~ từng ngăn nguyên liệu (cơm, thịt, rau).
+    # Recipe ~ công thức nấu một món (cơm rang, canh rau, …).
+
+poky-rpi/
+├── build/                     # Thư mục build (tạo ra khi bạn 'oe-init-build-env')
+│   ├── conf/
+│   │   ├── bblayers.conf      # Khai báo layer nào sẽ dùng
+│   │   └── local.conf         # Config local (MACHINE, DISTRO, IMAGE, ...)
+│   ├── tmp/                   # Output build (nặng nhất)
+│   │   ├── work/              # Build riêng cho từng recipe
+│   │   ├── sysroots/          # Sysroot cho host/target
+│   │   └── deploy/            # Nơi chứa image, kernel, packages sau khi build
+│   └── cache/                 # Cache parse recipe
+│
+├── poky/                      # Poky (Yocto reference distro)
+│   ├── bitbake/               # BitBake (công cụ build chính)
+│   ├── meta/                  # Core layer (gcc, glibc, busybox, systemd...)
+│   ├── meta-poky/             # Layer config distro mẫu (Poky)
+│   └── meta-yocto-bsp/        # BSP mẫu cho vài board (qemu, beaglebone...)
+│
+├── meta-raspberrypi/          # Layer hỗ trợ Raspberry Pi (BSP)
+│   ├── conf/                  # Config cho MACHINE=raspberrypi4, ...
+│   └── recipes-bsp/           # Recipe cho bootloader, firmware Pi
+│
+└── meta-myapps/               # Layer bạn tự tạo để add app/custom recipe
+    ├── conf/layer.conf        # Khai báo layer
+    └── recipes-example/
+        └── hello/
+            ├── hello.bb       # Recipe "hello world"
+            └── hello.sh       # Source file
