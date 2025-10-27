@@ -40,3 +40,12 @@ poky-rpi/
         └── hello/
             ├── hello.bb       # Recipe "hello world"
             └── hello.sh       # Source file
+
+# docker
+# docker build -f Dockerfile.yocto -t yocto-pi4 .
+# docker run -it --rm -v $(pwd):/home/yocto yocto-pi4
+
+# Thêm user vào group docker
+# sudo usermod -aG docker $USER
+# áp dụng ngay mà không cần đăng xuất
+# newgrp docker

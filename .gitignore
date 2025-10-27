@@ -1,0 +1,6 @@
+build/
+.bash_history
+.cache/
+.wget-hsts
+output/
+.vscode/
