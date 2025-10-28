@@ -1,12 +1,22 @@
+source ./common/common.sh
 
-DIR_OUTPUT="/workspace/output/image/"
-DIR_IMAGE="/workspace/build/tmp/deploy/images/raspberrypi4/"
-NAME_IMAGE="core-image-minimal-raspberrypi4.rootfs-20251026163749.tar.bz2"
+set -euo pipefail
 
-cd poky-rpi/
-# source oe-init-build-env
-source oe-init-build-env ../build
-# bitbake core-image-base
-bitbake core-image-minimal
-cp $DIR_IMAGE/$NAME_IMAGE $DIR_OUTPUT
-echo "Image copied to output folder ${DIR_OUTPUT}"
+git clone -b scarthgap "$POKY_GIT" "$POKY_DIR" || true
+git clone -b scarthgap "$META_RPI_GIT" "$POKY_DIR/meta-raspberrypi" || true
+
+cd "$POKY_DIR"
+set +u
+source oe-init-build-env "$BUILD_DIR"
+set -u
+
+add_layer_bbfile "$BBLAYER_RAS"
+
+set_config "MACHINE" "raspberrypi4"
+set_config "INIT_MANAGER" "systemd"
+set_config "LICENSE_FLAGS_ACCEPTED" "synaptics-killswitch"
+
+bitbake core-image-minimal || { echo "bitbake failed"; exit 1; }
+# bitbake core-image-base || { echo "bitbake failed"; exit 1; }
+copy_image "$DIR_IMAGE/$NAME_IMAGE" "$DIR_OUTPUT"
+color_echo green "Done."
