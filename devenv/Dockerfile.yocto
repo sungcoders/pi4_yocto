@@ -29,9 +29,5 @@ RUN useradd -ms /bin/bash yocto && echo "yocto ALL=(ALL) NOPASSWD:ALL" >> /etc/s
 USER yocto
 WORKDIR /home/yocto
 
-# Default shell
-CMD ["/bin/bash"]
 
-# Copy source code to container docker
-COPY . .
 

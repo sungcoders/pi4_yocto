@@ -18,5 +18,5 @@ set_config "LICENSE_FLAGS_ACCEPTED" "synaptics-killswitch"
 
 bitbake core-image-minimal || { echo "bitbake failed"; exit 1; }
 # bitbake core-image-base || { echo "bitbake failed"; exit 1; }
-copy_image "$DIR_IMAGE/$NAME_IMAGE" "$DIR_OUTPUT"
+copy_image "$DIR_IMAGE" "$DIR_OUTPUT"
 color_echo green "Done."

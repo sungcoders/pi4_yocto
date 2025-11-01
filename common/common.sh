@@ -77,12 +77,15 @@ set_config() {
 }
 
 copy_image() {
-    SRC_IMAGE_PATH=$1
+    SRC_IMAGE=$1
     DEST_DIR=$2
 
-    if cp "$SRC_IMAGE_PATH" "$DEST_DIR"; then
-        color_echo green "Image copied to output folder ${DEST_DIR}"
-    else
-        color_echo red "Copy image failed."
-    fi
+    mkdir -p "$DEST_DIR"
+	# Copy all flashable images for Raspberry Pi 4 to output for user selection
+	for ext in wic.bz2 img sdimg tar.bz2; do
+		for f in "$SRC_IMAGE"/*raspberrypi4*.$ext; do
+			[ -e "$f" ] || continue
+			cp "$f" "$DEST_DIR" || { echo "Failed to copy $f to $DEST_DIR"; exit 1; }
+		done
+	done
 }

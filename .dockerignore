@@ -1,0 +1,27 @@
+# Ignore Yocto build artifacts (these directories are large and not needed in image)
+build/tmp/
+build/downloads/
+build/sstate-cache/
+build/cache/
+build/work/
+
+# Local output directory
+output/
+
+# Dockerfile variations (don't include other Dockerfiles unless intended)
+Dockerfile.*
+
+# Archives and caches
+*.tar.gz
+*.tar.bz2
+*.zip
+*.tgz
+
+# Python/bytecode
+*.pyc
+__pycache__/
+
+# Editor swap and OS files
+*.swp
+.DS_Store
+
